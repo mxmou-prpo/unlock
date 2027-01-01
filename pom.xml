@@ -11,6 +11,7 @@
 
     <modules>
         <module>unlock-api</module>
+        <module>unlock-service</module>
     </modules>
 
     <properties>
@@ -28,6 +29,11 @@
                 <version>${quarkus.platform.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>mxmou.prpo</groupId>
+                <artifactId>unlock-service</artifactId>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
