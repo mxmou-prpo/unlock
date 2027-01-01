@@ -10,6 +10,7 @@ import java.time.OffsetDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -34,9 +35,10 @@ class UnlockServiceTest {
         reservation.dateFrom = OffsetDateTime.now().minusHours(1);
         reservation.dateTo = OffsetDateTime.now().plusHours(1);
         when(reservationClient.getReservations(room)).thenReturn(List.of(reservation));
-        when(unlockClient.setRoomLocked(room, false)).thenReturn(false);
+        when(unlockClient.setRoomLocked(room, true)).thenReturn(true);
 
-        boolean locked = service.setRoomLocked(room, false, userId);
-        assertFalse(locked);
+        boolean locked = service.setRoomLocked(room, true, userId);
+        verify(unlockClient).setRoomLocked(room, true);
+        assertTrue(locked);
     }
 }
